@@ -1,0 +1,4 @@
+{
+  "name": "Blueprint Image",
+  "data": "{\"definitions\":{\"subgraphs\":[{\"inputs\":[{\"name\":\"prompt\",\"label\":\"Prompt\",\"type\":\"STRING\"},{\"name\":\"seed\",\"label\":\"Seed\",\"type\":\"INT\"}],\"outputs\":[{\"name\":\"image\"}]}]}}"
+}

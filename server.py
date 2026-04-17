@@ -13,6 +13,7 @@ import requests
 from mcp.server.fastmcp import FastMCP
 
 from comfyui_client import ComfyUIClient
+from extensions.catalog import CatalogService, register_catalog_tools
 from managers.asset_registry import AssetRegistry
 from managers.defaults_manager import DefaultsManager
 from managers.publish_manager import PublishConfig, PublishManager
@@ -135,6 +136,7 @@ comfyui_client = ComfyUIClient(COMFYUI_URL)
 workflow_manager = WorkflowManager(WORKFLOW_DIR)
 defaults_manager = DefaultsManager(comfyui_client)
 asset_registry = AssetRegistry(ttl_hours=ASSET_TTL_HOURS, comfyui_base_url=COMFYUI_URL)
+catalog_service = CatalogService(COMFYUI_URL, comfyui_client, asset_registry)
 
 # Publish manager (always initialized, uses auto-detection)
 try:
@@ -197,6 +199,7 @@ register_asset_tools(mcp, asset_registry)
 register_workflow_generation_tools(mcp, workflow_manager, comfyui_client, defaults_manager, asset_registry)
 register_regenerate_tool(mcp, comfyui_client, asset_registry)
 register_job_tools(mcp, comfyui_client, asset_registry)
+register_catalog_tools(mcp, catalog_service)
 # Always register publish tools (unconditional)
 if publish_manager:
     register_publish_tools(mcp, asset_registry, publish_manager)

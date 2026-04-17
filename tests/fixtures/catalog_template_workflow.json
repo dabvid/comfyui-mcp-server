@@ -1,0 +1,30 @@
+{
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CLIPTextEncode",
+      "inputs": [],
+      "widgets_values": ["a cat"]
+    },
+    {
+      "id": 2,
+      "type": "SaveImage",
+      "inputs": [
+        { "name": "images", "link": 11 }
+      ],
+      "widgets_values": ["ComfyUI"]
+    },
+    {
+      "id": 3,
+      "type": "KSampler",
+      "inputs": [
+        { "name": "positive", "link": 10 }
+      ],
+      "widgets_values": [42, "fixed", 20, 8, "euler", "normal", 1]
+    }
+  ],
+  "links": [
+    [10, 1, 0, 3, 0, "CONDITIONING"],
+    [11, 3, 0, 2, 0, "IMAGE"]
+  ]
+}

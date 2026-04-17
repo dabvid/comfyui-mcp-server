@@ -1,0 +1,42 @@
+{
+  "CLIPTextEncode": {
+    "input": {
+      "required": {
+        "text": ["STRING", {}]
+      }
+    },
+    "input_order": {
+      "required": ["text"],
+      "optional": []
+    }
+  },
+  "SaveImage": {
+    "input": {
+      "required": {
+        "images": ["IMAGE", {}],
+        "filename_prefix": ["STRING", {}]
+      }
+    },
+    "input_order": {
+      "required": ["images", "filename_prefix"],
+      "optional": []
+    }
+  },
+  "KSampler": {
+    "input": {
+      "required": {
+        "positive": ["CONDITIONING", {}],
+        "seed": ["INT", {}],
+        "steps": ["INT", {}],
+        "cfg": ["FLOAT", {}],
+        "sampler_name": [["euler", "ddim"], {}],
+        "scheduler": [["normal", "karras"], {}],
+        "denoise": ["FLOAT", {}]
+      }
+    },
+    "input_order": {
+      "required": ["positive", "seed", "steps", "cfg", "sampler_name", "scheduler", "denoise"],
+      "optional": []
+    }
+  }
+}

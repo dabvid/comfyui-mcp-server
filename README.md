@@ -6,6 +6,10 @@ A lightweight MCP (Model Context Protocol) server that lets AI agents generate a
 
 You run the server, connect a client, and issue tool calls. Everything else is optional depth.
 
+This fork is a downstream packaging layer for the `ai` stack. Upstream remains
+`joenorton/comfyui-mcp-server`, and v1 packaging work is intentionally limited
+to container/release files rather than runtime behavior changes.
+
 ---
 
 ## Quick Start (2–3 minutes)
@@ -102,6 +106,21 @@ Restart your AI client. You can now call tools such as:
 
 This is the primary intended usage mode.
 
+### Live Catalog Tools
+
+The server also exposes live Comfy catalog tools for templates and blueprints fetched
+from the connected ComfyUI instance:
+
+* `list_catalog`
+* `get_catalog_item`
+* `prepare_catalog_item`
+* `run_catalog_item`
+
+These tools are intentionally separate from `list_workflows` and `run_workflow`:
+
+* `list_workflows` / `run_workflow` operate on local workflow JSON files in this repo
+* `list_catalog` / `get_catalog_item` / `prepare_catalog_item` / `run_catalog_item` operate on live Comfy templates and blueprints
+
 ---
 
 ## What You Can Do After It Works
@@ -182,6 +201,13 @@ No migration is required unless you want the new capabilities.
 
 - **`list_workflows`**: List all available workflows
 - **`run_workflow`**: Run any workflow with custom parameters
+
+### Catalog Tools
+
+- **`list_catalog`**: List live Comfy templates and blueprints with normalization hints
+- **`get_catalog_item`**: Fetch one live catalog item with raw and normalized views
+- **`prepare_catalog_item`**: Compile a live catalog item into an API workflow and report blockers
+- **`run_catalog_item`**: Prepare and execute a live catalog item through the standard asset response path
 
 ### Publish Tools
 

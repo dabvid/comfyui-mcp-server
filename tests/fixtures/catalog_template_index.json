@@ -1,0 +1,21 @@
+[
+  {
+    "moduleName": "default",
+    "templates": [
+      {
+        "name": "simple_image",
+        "title": "Simple Image",
+        "description": "Generate a simple image",
+        "mediaType": "image",
+        "io": {
+          "inputs": [
+            { "nodeType": "text", "file": "prompt" }
+          ],
+          "outputs": [
+            { "mediaType": "image" }
+          ]
+        }
+      }
+    ]
+  }
+]
